@@ -7,7 +7,7 @@ Configured in `~/.config/nvim/lua/community.lua` and `~/.config/nvim/lua/plugins
 ## 1. Tabby AI Inline Completion (`vim-tabby` + `astrocommunity.completion.tabby-nvim`)
 
 Configured in `~/.config/nvim/lua/plugins/vim-tabby.lua` and `which-key.lua`:
-- **Server**: `/opt/homebrew/bin/tabby-agent --stdio` pointing to `http://localhost:8080`.
+- **Server**: `/opt/homebrew/opt/node@22/bin/node /opt/homebrew/bin/tabby-agent --stdio` pointing to `http://localhost:8080`.
 - **Default mode**: `manual` (adaptive debounce).
 - **Keybindings**:
   - `<C-\>`: Trigger or dismiss inline completion.
@@ -35,7 +35,7 @@ Configured in `~/.config/nvim/lua/plugins/telekasten.lua` and `calendar-vim.lua`
 
 ## 3. Python Environment Picker (`whichpy.nvim`)
 
-Configured in `~/.config/nvim/lua/plugins/whichpy.lua` (with `fzf-lua` & `telescope.nvim`):
+Configured in `~/.config/nvim/lua/plugins/whichpy.lua` (with `telescope.nvim`):
 - `:WhichPy select` — interactively pick the Python virtual environment / interpreter for LSP (`pyright` / `basedpyright`) and `dap`.
 - `:WhichPy reset` — reset to default interpreter.
 
