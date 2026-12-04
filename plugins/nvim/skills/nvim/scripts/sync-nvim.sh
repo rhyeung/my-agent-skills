@@ -27,7 +27,7 @@ PLUGINS_OUT="$REF_DIR/plugins-installed.md"
 {
   echo "# Installed Neovim Plugins"
   echo ""
-  echo "_Generated on $(date '+%Y-%m-%d %H:%M:%S %z') from \`$LAZY_DIR\`._"
+  echo "_Generated on $(date '+%Y-%m-%d %H:%M:%S %z') from \`${LAZY_DIR/#$HOME/~}\`._"
   echo ""
   echo "| Plugin Directory | Readme / Docs Available |"
   echo "| :--- | :--- |"

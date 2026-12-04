@@ -1,11 +1,11 @@
 ---
 name: zettelkasten
-description: Create, organise, search, link, and maintain Zettelkasten slipbox notes in ~/zettelkasten/ for EnergyAustralia (EA) engineering knowledge, architectures, runbooks, and meetings.
+description: Create, organise, search, link, and maintain Zettelkasten slipbox notes in ~/zettelkasten/ for engineering knowledge, architectures, runbooks, and meetings.
 ---
 
 # Zettelkasten Knowledge Base Skill
 
-This skill provides comprehensive instructions for authoring, organising, cross-linking, and maintaining engineering knowledge within the `~/zettelkasten/` repository, with a primary focus on EnergyAustralia (EA) technical architectures, LZ2 migration runbooks, and infrastructure discoveries.
+This skill provides comprehensive instructions for authoring, organising, cross-linking, and maintaining engineering knowledge within the `~/zettelkasten/` repository, with a primary focus on technical architectures, LZ2 migration runbooks, and infrastructure discoveries.
 
 ---
 

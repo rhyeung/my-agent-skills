@@ -1,6 +1,6 @@
 # Installed Neovim Plugins
 
-_Generated on 2026-12-05 01:32:51 +1100 from `/Users/ray/.local/share/nvim/lazy`._
+_Generated on 2026-12-05 01:32:51 +1100 from `~/.local/share/nvim/lazy`._
 
 | Plugin Directory | Readme / Docs Available |
 | :--- | :--- |
