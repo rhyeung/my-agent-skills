@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "nvim-mcp": {
+      "command": "nvim-mcp"
+    }
+  }
+}

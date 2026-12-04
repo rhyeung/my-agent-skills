@@ -32,9 +32,9 @@ When the user asks *"how do I do XYZ in nvim"* or asks about a plugin/shortcut:
 
 ### 2. Sync / Update Skill Knowledge (`sync nvim`)
 When the user asks to **sync**, **update**, or **refresh** Neovim skill knowledge after adding/removing plugins or changing config:
-1. Run [scripts/sync-nvim.sh](scripts/sync-nvim.sh) (located inside this skill's directory, e.g. `~/Projects/my-agent-skills/skills/nvim/scripts/sync-nvim.sh`):
+1. Run [scripts/sync-nvim.sh](scripts/sync-nvim.sh) (located inside this skill's directory, e.g. `~/Projects/my-agent-skills/plugins/nvim/skills/nvim/scripts/sync-nvim.sh`):
    ```bash
-   ~/Projects/my-agent-skills/skills/nvim/scripts/sync-nvim.sh
+   ~/Projects/my-agent-skills/plugins/nvim/skills/nvim/scripts/sync-nvim.sh
    ```
 2. Inspect what changed in `references/plugins-installed.md` and `references/keymaps-resolved.md`, plus `~/.config/nvim/lua/`.
 3. For any newly added plugins, read their local docs in `~/.local/share/nvim/lazy/<plugin>/README.md` (or `doc/*.txt`) and update [references/plugins-custom.md](references/plugins-custom.md) or [references/astronvim-core.md](references/astronvim-core.md).
@@ -49,6 +49,11 @@ When the user asks to **diagnose**, **check health**, **check logs**, or **troub
    - Missing CLI dependencies (`rg`, `fd`, `lazygit`, `stylua`, `selene`, `tabby-agent`, etc.)
    - Lazy plugin count and Mason packages
 3. Present a prioritised summary (**Errors → Warnings → Suggested fixes**) without modifying `~/.config/nvim/` unless the user asks.
+
+### 4. Live Neovim Session (`nvim-mcp`)
+When `nvim-mcp` tools are available and a live Neovim instance is listening on an RPC socket (e.g. `nvim --listen /tmp/nvim.sock` or `NVIM_LISTEN_ADDRESS`):
+- Prefer `nvim-mcp` for live buffer reads/edits, buffer-local keymaps, and active LSP diagnostics.
+- If no live Neovim socket is running, fall back to `references/` and `scripts/diagnose-nvim.sh`.
 
 ---
 
