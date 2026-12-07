@@ -12,6 +12,10 @@ This skill provides comprehensive instructions for authoring, organising, cross-
 ## 🎨 Note Style & Formatting Guidelines
 
 - **Language Style**: All documentation, notes, and commit messages MUST use **Australian English** (e.g., `standardise`, `organisation`, `prioritise`, `synthesise`, `categorise`).
+- **Plain ASCII Punctuation**: NEVER use typographic or "AI" Unicode punctuation characters when creating or editing documents. Always use plain ASCII equivalents:
+  - Use `-` (hyphen-minus) instead of em-dash (`—`) or en-dash (`–`).
+  - Use straight quotes (`"`, `'`) instead of curly/smart quotes (`“`, `”`, `‘`, `’`).
+  - Use `...` instead of Unicode ellipsis (`…`), and `->` instead of Unicode arrows (`→`).
 - **Location Structure**:
   - `~/zettelkasten/work/ea/`: Primary repository for EA engineering notes, architecture patterns, domain services, and technical discoveries.
   - `~/zettelkasten/daily/`: Daily logs and scratch notes.
