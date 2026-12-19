@@ -2,13 +2,13 @@
 set -euo pipefail
 
 # Stage skills and plugins from this repo into a common XDG directory
-# (~/.local/share/agent-skills) and link/register them only for installed
+# (~/.config/agent-skills) and link/register them only for installed
 # CLI clients (agy, qwen, opencode).
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILLS_DIR="$REPO_DIR/skills"
 PLUGINS_DIR="$REPO_DIR/plugins"
-INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/agent-skills"
+INSTALL_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/agent-skills"
 PLUGINS_INSTALL_DIR="$INSTALL_DIR/plugins"
 
 AGENT="all"
@@ -20,8 +20,8 @@ usage() {
   cat << 'EOF'
 Usage: install.sh [OPTIONS]
 
-Stages skills and plugins into ~/.local/share/agent-skills (or
-$XDG_DATA_HOME/agent-skills) and links them to installed CLI clients
+Stages skills and plugins into ~/.config/agent-skills (or
+$XDG_CONFIG_HOME/agent-skills) and links them to installed CLI clients
 (checked via `command -v`).
 
 Options:

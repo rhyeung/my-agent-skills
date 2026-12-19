@@ -12,7 +12,7 @@ Clone the repository once:
 git clone <your-github-repo-url> ~/Projects/my-agent-skills
 ```
 
-Run [install.sh](install.sh) to copy skills and plugins into `~/.local/share/agent-skills` (or `$XDG_DATA_HOME/agent-skills`) and link them only for CLI clients found in `PATH` (`agy`, `qwen`, `opencode`):
+Run [install.sh](install.sh) to copy skills and plugins into `~/.config/agent-skills` (or `$XDG_CONFIG_HOME/agent-skills`) and link them only for CLI clients found in `PATH` (`agy`, `qwen`, `opencode`):
 
 ```bash
 ~/Projects/my-agent-skills/install.sh
@@ -31,7 +31,7 @@ Run [install.sh](install.sh) to copy skills and plugins into `~/.local/share/age
 Examples:
 
 ```bash
-# Stage all skills to ~/.local/share/agent-skills and link installed CLIs
+# Stage all skills to ~/.config/agent-skills and link installed CLIs
 ~/Projects/my-agent-skills/install.sh
 
 # Install only the nvim skill for Qwen Code
@@ -43,7 +43,7 @@ Examples:
 
 ### How It Works
 
-1. **Staging**: Copies `skills/<name>` into `~/.local/share/agent-skills/<name>` and `plugins/<name>` into `~/.local/share/agent-skills/plugins/<name>` so clients never symlink directly into your Git working tree.
+1. **Staging**: Copies `skills/<name>` into `~/.config/agent-skills/<name>` and `plugins/<name>` into `~/.config/agent-skills/plugins/<name>` so clients never symlink directly into your Git working tree.
 2. **MCP Tool Installation**: Installs `nvim-mcp` via `uv tool install nvim-mcp` (`~/.local/bin/nvim-mcp`) when staging the `nvim` plugin.
 3. **CLI Detection**: Checks `command -v agy`, `command -v qwen`, and `command -v opencode` before creating links or configs.
 4. **Client Linking**:
