@@ -165,6 +165,7 @@ link_client_skills() {
   local bin="$2"
   local target_dir="$3"
   local include_plugin_skills="${4:-false}"
+  local mode="${5:-symlink}"
 
   if ! has_cli "$bin"; then
     echo "  [$label] SKIPPED ('$bin' not found in PATH; pass --force to link anyway)"
@@ -177,16 +178,22 @@ link_client_skills() {
     local name
     name="$(basename "$src")"
     if [[ "$UNINSTALL" == true ]]; then
-      if [[ -L "$target_dir/$name" ]]; then
-        rm -f "$target_dir/$name"
+      if [[ -L "$target_dir/$name" || ( "$mode" == "copy" && -e "$target_dir/$name" ) ]]; then
+        rm -rf "${target_dir:?}/$name"
         echo "  [$label] Removed skill $target_dir/$name"
       fi
     else
-      if [[ -e "$target_dir/$name" && ! -L "$target_dir/$name" ]]; then
+      if [[ "$mode" == "copy" ]]; then
         rm -rf "${target_dir:?}/$name"
+        cp -r "$INSTALL_DIR/$name" "$target_dir/$name"
+        echo "  [$label] Copied skill $name -> $target_dir/$name"
+      else
+        if [[ -e "$target_dir/$name" && ! -L "$target_dir/$name" ]]; then
+          rm -rf "${target_dir:?}/$name"
+        fi
+        ln -sfn "$INSTALL_DIR/$name" "$target_dir/$name"
+        echo "  [$label] Linked skill $name -> $target_dir/$name"
       fi
-      ln -sfn "$INSTALL_DIR/$name" "$target_dir/$name"
-      echo "  [$label] Linked skill $name -> $target_dir/$name"
     fi
   done < <(collect_repo_skills)
 
@@ -291,7 +298,7 @@ if [[ "$UNINSTALL" == false ]]; then
 fi
 
 if [[ "$AGENT" == "all" || "$AGENT" == "agy" ]]; then
-  link_client_skills "agy     " "agy" "$HOME/.gemini/config/skills" "false"
+  link_client_skills "agy     " "agy" "$HOME/.gemini/config/skills" "false" "copy"
   link_agy_plugins
 fi
 
